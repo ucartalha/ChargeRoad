@@ -1,0 +1,84 @@
+{
+ "schemaVersion": "long-route-bench/1",
+ "km": 950,
+ "machine": {
+  "cpus": 4,
+  "model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "memoryBytes": 16868503552,
+  "node": "v22.24.0"
+ },
+ "fingerprint": "f8babbd7abed0e4048c148da45e39c573c8d6f8bb72572c59bc563981aeed7c3",
+ "status": "planned",
+ "stops": [
+  [
+   "s07",
+   80,
+   1080.905
+  ],
+  [
+   "s14",
+   24.68,
+   13.545
+  ],
+  [
+   "s15",
+   100,
+   3054.173
+  ]
+ ],
+ "arrivalSoc": 12.704552054678645,
+ "totalSeconds": null,
+ "search": {
+  "policyId": "bounded-ev-search",
+  "policyVersion": "1.3.0",
+  "objective": "minimum_total_duration",
+  "scope": "bounded_corridor_no_repeated_stations_sampled_soc",
+  "optimality": "not_proven",
+  "searchComplete": false,
+  "stoppedReason": "data_budget",
+  "expandedStates": 7,
+  "evaluatedTransitions": 31,
+  "roadQueries": 2,
+  "weatherQueries": 30335,
+  "skippedData": [
+   "STATION_CANDIDATE_LIMIT",
+   "WEATHER_QUERY_BUDGET",
+   "coarse_future_weather_scenario",
+   "station_access_hours_unverified",
+   "traffic_not_modelled_static_road_time",
+   "weather_sampling_range_is_estimated"
+  ],
+  "socStepPercent": 5,
+  "drivingNetBatteryKwh": 172.95908911468547,
+  "scenarioDurationSeconds": 37409.943
+ },
+ "providers": {
+  "roadCalls": 24,
+  "weatherQueries": 90909
+ },
+ "levels": [
+  {
+   "concurrency": 1,
+   "plans": 1,
+   "throughputPlansPerMin": 6.7134251153810105,
+   "p50Ms": 8937.291712999999,
+   "p95Ms": 8937.291712999999,
+   "cpuMsPerPlan": 10293.368,
+   "gcMsPerPlan": 853.6523839968722,
+   "peakRssMb": 636.1328125,
+   "maxEventLoopLagMs": 18.434468999999808
+  },
+  {
+   "concurrency": 4,
+   "plans": 4,
+   "throughputPlansPerMin": 6.530206968525773,
+   "p50Ms": 36354.946193,
+   "p95Ms": 36752.248232,
+   "cpuMsPerPlan": 10338.73225,
+   "gcMsPerPlan": 979.4501002491452,
+   "peakRssMb": 1029.58203125,
+   "maxEventLoopLagMs": 119.7351869999984
+  }
+ ],
+ "mode": "inprocess"
+}

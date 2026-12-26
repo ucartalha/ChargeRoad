@@ -35,6 +35,12 @@ describe('canonicalJsonSha256',()=>{
     const next=seeded(20261117);
     for(let i=0;i<500;i++){const value=randomValue(next,0);expect(canonicalJsonSha256(value)).toBe(reference(value));}
   });
+  it('reuses key orders only for the identical key list (insertion order, commas, quotes, unicode keys)',()=>{
+    const cases:unknown[]=[];
+    for(let round=0;round<3;round++)cases.push({b:1,a:2},{a:2,b:1},{'a,b':1,a:2},{a:1,'b"':2,'b':3},{'ğ':1,'g':2,'z':3},{['a","b']:1},{a:1,b:2},{'':0,' ':1});
+    const many=Array.from({length:70},(_,i)=>'k'+(69-i));cases.push(Object.fromEntries(many.map((k,i)=>[k,i])),Object.fromEntries([...many].reverse().map((k,i)=>[k,i])));
+    for(const value of cases)expect(canonicalJsonSha256(value)).toBe(reference(value));
+  });
   it('fails like the materialised path for values JSON cannot encode',()=>{
     expect(()=>reference({big:1n})).toThrow(TypeError);expect(()=>canonicalJsonSha256({big:1n})).toThrow(TypeError);
   });
