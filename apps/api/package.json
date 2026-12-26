@@ -45,6 +45,7 @@
     "planning:contracts": "ts-node scripts/export-planning-contracts.ts",
     "planning:http-validate": "ts-node scripts/validate-planning-http.ts",
     "planning:mobile-validate": "ts-node scripts/validate-mobile-planning.ts",
+    "tariffs:operators": "ts-node scripts/tariff-operators.ts",
     "vehicles:research-hyundai": "ts-node scripts/research-hyundai.ts",
     "vehicles:publish-hyundai": "ts-node scripts/publish-hyundai-profiles.ts --publish",
     "vehicles:validate-hyundai": "ts-node scripts/validate-hyundai-live.ts"

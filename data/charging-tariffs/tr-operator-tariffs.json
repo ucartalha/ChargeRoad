@@ -1,0 +1,213 @@
+{
+  "schemaVersion": "charging-tariffs/1.0.0",
+  "version": "tr-2026-12-26.1",
+  "countryCode": "TR",
+  "currency": "TRY",
+  "collectedAt": "2026-12-26T22:44:00Z",
+  "collectionMethod": "manual_read_of_operator_own_pages",
+  "scope": "Public ad hoc energy price per kWh as published by each operator on its own website. Occupancy (işgaliye) fees, campaigns, membership discounts and time-of-day discounts are recorded only as notes and are never applied to cost estimates.",
+  "operators": [
+    {
+      "id": "trugo",
+      "name": "Trugo",
+      "match": {
+        "epdkLicenseNumbers": [
+          { "value": "ŞH/11009-3/00007", "evidence": "docs/validation/task8-station-sample.json (EPDK snapshot 2026-11-10, exact brand TRUGO)" }
+        ],
+        "ocmOperatorIds": [
+          { "value": "3712", "evidence": "docs/OPEN_CHARGE_MAP_RESEARCH.md (OCM reference lookup)" }
+        ]
+      },
+      "price": {
+        "status": "published",
+        "ac": { "minPerKwh": 9.95, "maxPerKwh": 9.95 },
+        "dc": { "minPerKwh": 12.00, "maxPerKwh": 14.98 },
+        "vatIncluded": null,
+        "validFrom": null,
+        "source": { "url": "https://trugo.com.tr/price", "readAt": "2026-12-26T05:45:00Z", "readVia": "cached_copy" },
+        "notes": [
+          "DC 12,00-14,98 TL/kWh: fiyat lokasyona göre bu aralıkta değişiyor (sayfadaki ifade).",
+          "Sayfada KDV ve geçerlilik tarihi yazmıyor."
+        ]
+      }
+    },
+    {
+      "id": "esarj",
+      "name": "Eşarj",
+      "match": {
+        "epdkLicenseNumbers": [
+          { "value": "ŞH/11032-4/00014", "evidence": "docs/validation/task8-station-sample.json (EPDK snapshot 2026-11-10, exact brand)" }
+        ],
+        "ocmOperatorIds": [
+          { "value": "70", "evidence": "docs/OPEN_CHARGE_MAP_RESEARCH.md (OCM reference lookup)" }
+        ]
+      },
+      "price": {
+        "status": "unverified",
+        "ac": null,
+        "dc": null,
+        "vatIncluded": null,
+        "validFrom": null,
+        "source": { "url": "https://esarj.com/fiyatlandirma", "readAt": null, "readVia": "not_read" },
+        "notes": [
+          "26 Ara 2026: esarj.com otomatik okumaya robots.txt ile kapalı; fiyat işletmecinin kendi sayfasından doğrulanamadı.",
+          "Haber sitelerindeki rakamlar bilerek kullanılmadı. Fiyatı sayfadan elle girip status=published yapın."
+        ]
+      }
+    },
+    {
+      "id": "zes",
+      "name": "ZES",
+      "match": {
+        "epdkLicenseNumbers": [
+          { "value": "ŞH/11009-4/00008", "evidence": "docs/validation/task8-station-sample.json (EPDK snapshot 2026-11-10, exact brand)" }
+        ],
+        "ocmOperatorIds": [
+          { "value": "3323", "evidence": "docs/OPEN_CHARGE_MAP_RESEARCH.md (OCM reference lookup)" }
+        ]
+      },
+      "price": {
+        "status": "unverified",
+        "ac": null,
+        "dc": null,
+        "vatIncluded": null,
+        "validFrom": null,
+        "source": { "url": "https://zes.net/tr/fiyatlandirma", "readAt": null, "readVia": "not_read" },
+        "notes": [
+          "26 Ara 2026: zes.net bu ortamdan iki denemede de sunucu hatası verdi; fiyat doğrulanamadı.",
+          "Know-how raporu ZES'te 180 kW üstü için ayrı DC fiyatı olduğunu söylüyor; tabloya girerken güç kademesi ayrıca not edilmeli."
+        ]
+      }
+    },
+    {
+      "id": "voltrun",
+      "name": "Voltrun",
+      "match": { "epdkLicenseNumbers": [], "ocmOperatorIds": [] },
+      "price": {
+        "status": "published",
+        "ac": { "minPerKwh": 9.90, "maxPerKwh": 9.90 },
+        "dc": { "minPerKwh": 12.90, "maxPerKwh": 12.90 },
+        "vatIncluded": true,
+        "validFrom": "2026-01-14",
+        "source": { "url": "https://www.voltrun.com/tr/tarifeler", "readAt": "2026-12-26T22:44:00Z", "readVia": "live" },
+        "notes": [
+          "Sayfa: '14.01.2026 tarihinden itibaren geçerli', 'KDV dahildir'. AC fiyatı tesis anlaşmasına göre değişebilir.",
+          "İşgaliye: şarj bittikten 10 dk sonra AC 1,50 TL/dk, DC 5,00 TL/dk (maliyete eklenmez).",
+          "Uyarı: Aralık 2026 tarihli üçüncü taraf listeler daha yüksek fiyat gösteriyor; sayfa güncellenmemiş olabilir."
+        ]
+      }
+    },
+    {
+      "id": "beefull",
+      "name": "Beefull",
+      "match": { "epdkLicenseNumbers": [], "ocmOperatorIds": [] },
+      "price": {
+        "status": "published",
+        "ac": { "minPerKwh": 9.90, "maxPerKwh": 9.90 },
+        "dc": { "minPerKwh": 13.99, "maxPerKwh": 13.99 },
+        "vatIncluded": true,
+        "validFrom": null,
+        "source": { "url": "https://beefull.com/tarifeler/elektrikli-arac-tarifesi/", "readAt": "2026-12-26T11:46:00Z", "readVia": "cached_copy" },
+        "notes": [
+          "Sayfa: 'Tüm fiyatlarımıza KDV dahildir.' Sayfa değişiklik zamanı 2026-07-16.",
+          "İşgaliye 1 Temmuz 2026'dan beri: AC 60 dk, DC 15 dk ücretsiz, sonra kademeli (maliyete eklenmez)."
+        ]
+      }
+    },
+    {
+      "id": "aksa",
+      "name": "Aksa Şarj",
+      "match": { "epdkLicenseNumbers": [], "ocmOperatorIds": [] },
+      "price": {
+        "status": "published",
+        "ac": { "minPerKwh": 9.90, "maxPerKwh": 10.90 },
+        "dc": { "minPerKwh": 11.99, "maxPerKwh": 13.99 },
+        "vatIncluded": true,
+        "validFrom": "2026-08-07",
+        "source": { "url": "https://www.aksasarj.com.tr/tr/ucretler", "readAt": "2026-12-26T05:45:00Z", "readVia": "cached_copy" },
+        "notes": [
+          "Fiyat istasyona, AC/DC'ye ve şarjın başladığı saate göre aralık içinde değişiyor (sayfadaki ifade).",
+          "DC işgal ücreti: şarj bittikten 15 dk sonra 10 TL/dk (maliyete eklenmez)."
+        ]
+      }
+    },
+    {
+      "id": "wat",
+      "name": "WAT Mobilite",
+      "match": { "epdkLicenseNumbers": [], "ocmOperatorIds": [] },
+      "price": {
+        "status": "published",
+        "ac": { "minPerKwh": 9.99, "maxPerKwh": 10.99 },
+        "dc": { "minPerKwh": 11.99, "maxPerKwh": 14.49 },
+        "vatIncluded": null,
+        "validFrom": "2026-10-08",
+        "source": { "url": "https://www.watmobilite.com/cozumler/kamusal-alanlar", "readAt": "2026-12-26T22:44:00Z", "readVia": "live" },
+        "notes": [
+          "Lokasyonlardaki birim fiyat bu aralıklarda değişiyor; sayfada KDV yazmıyor."
+        ]
+      }
+    },
+    {
+      "id": "ovolt",
+      "name": "Ovolt",
+      "match": { "epdkLicenseNumbers": [], "ocmOperatorIds": [] },
+      "price": {
+        "status": "published",
+        "ac": { "minPerKwh": 9.99, "maxPerKwh": 9.99 },
+        "dc": { "minPerKwh": 10.49, "maxPerKwh": 14.49 },
+        "vatIncluded": null,
+        "validFrom": null,
+        "source": { "url": "https://ovolt.com.tr/tarifeler", "readAt": "2026-12-26T22:44:00Z", "readVia": "live" },
+        "notes": [
+          "Sayfada geçerlilik tarihi ve KDV yazmıyor; istasyon bazlı indirimli DC fiyatları ayrı listede."
+        ]
+      }
+    },
+    {
+      "id": "lumicle",
+      "name": "Lumicle",
+      "match": { "epdkLicenseNumbers": [], "ocmOperatorIds": [] },
+      "price": {
+        "status": "published",
+        "ac": { "minPerKwh": 9.99, "maxPerKwh": 9.99 },
+        "dc": { "minPerKwh": 13.49, "maxPerKwh": 13.49 },
+        "vatIncluded": true,
+        "validFrom": null,
+        "source": { "url": "https://lumicle.com.tr/", "readAt": "2026-12-26T05:45:00Z", "readVia": "cached_copy" },
+        "notes": [
+          "Ana sayfadaki tarife kutusu, 'KDV Dahil'. Sayfa değişiklik tarihi 2026-12-07."
+        ]
+      }
+    },
+    {
+      "id": "astor",
+      "name": "Astor Şarj",
+      "match": { "epdkLicenseNumbers": [], "ocmOperatorIds": [] },
+      "price": {
+        "status": "unverified", "ac": null, "dc": null, "vatIncluded": null, "validFrom": null,
+        "source": { "url": "https://astorsarj.com.tr/", "readAt": null, "readVia": "not_read" },
+        "notes": [ "26 Ara 2026: sitenin robots.txt dosyası okunamadı, sayfa açılmadı." ]
+      }
+    },
+    {
+      "id": "sharz",
+      "name": "Sharz.net",
+      "match": { "epdkLicenseNumbers": [], "ocmOperatorIds": [] },
+      "price": {
+        "status": "unverified", "ac": null, "dc": null, "vatIncluded": null, "validFrom": null,
+        "source": { "url": "https://sharz.net/", "readAt": null, "readVia": "not_read" },
+        "notes": [ "26 Ara 2026: fiyat sayfası bulunamadı, sayfalar açılmadı." ]
+      }
+    },
+    {
+      "id": "tesla-supercharger",
+      "name": "Tesla Supercharger",
+      "match": { "epdkLicenseNumbers": [], "ocmOperatorIds": [] },
+      "price": {
+        "status": "unverified", "ac": null, "dc": null, "vatIncluded": null, "validFrom": null,
+        "source": { "url": "https://www.tesla.com/tr_TR/findus/location/supercharger/402404", "readAt": null, "readVia": "not_read" },
+        "notes": [ "İstasyon sayfasında fiyat dinamik yükleniyor; Tesla ve Tesla dışı araç fiyatı ayrı ve saate göre değişebilir." ]
+      }
+    }
+  ]
+}

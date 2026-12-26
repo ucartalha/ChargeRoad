@@ -2,6 +2,7 @@ import {z} from 'zod';
 import {coordinateSchema,finiteSchema,idSchema,nonnegativeSchema,percentSchema,timestampSchema} from './common.js';
 import {routePlanSchema} from './planning.js';
 import {startingChargeEstimateSchema} from './request.js';
+import {chargingCostEstimateSchema} from './charging-cost.js';
 
 const userNumber=z.object({origin:z.literal('user_input'),value:finiteSchema,observedAt:timestampSchema}).strict();
 const unknownNumber=z.object({origin:z.literal('unknown'),value:z.null()}).strict();
@@ -45,7 +46,9 @@ export const planningResponseMetadataSchema=z.object({apiVersion:z.literal('plan
   models:z.object({energy:z.object({id:idSchema,version:idSchema}).strict().nullable(),charging:z.object({id:idSchema,version:idSchema}).strict().nullable()}).strict(),
 }).strict();
 export const planningApiResponseSchema=z.discriminatedUnion('status',[
-  z.object({schemaVersion:z.literal('1.0.0'),requestId:z.string().uuid(),status:z.literal('planned'),plan:routePlanSchema,metadata:planningResponseMetadataSchema}).strict(),
+  z.object({schemaVersion:z.literal('1.0.0'),requestId:z.string().uuid(),status:z.literal('planned'),plan:routePlanSchema,metadata:planningResponseMetadataSchema,
+    /** charging-cost/1.0.0 (2026-12-26): estimate beside the plan; the plan itself is unchanged. */
+    chargingCost:chargingCostEstimateSchema.optional()}).strict(),
   z.object({schemaVersion:z.literal('1.0.0'),requestId:z.string().uuid(),status:z.enum(['infeasible','insufficient_data','provider_error','computation_limit']),
     reasons:z.array(z.object({code:idSchema,explanation:z.string().min(1).max(1000)}).strict()).min(1).max(100),metadata:planningResponseMetadataSchema}).strict(),
 ]).superRefine((r,ctx)=>{if(r.status==='planned'&&r.requestId!==r.plan.requestId)ctx.addIssue({code:'custom',message:'Plan and API request IDs must agree'});});

@@ -78,3 +78,6 @@ Komutlar (API paketinde): `test:db`, `planning:contracts`, `planning:http-valida
 
 İsteğe bağlı `originHeading: {degrees: 0..<360, toleranceDegrees: 10..90 = 45}`. Navigasyon sırasında yeniden hesaplamada mobil, aracın GPS gidiş yönünü (yalnız hız ≥ 2 m/s iken) gönderir; Valhalla rotayı aracın bulunduğu şeritten başlatır, karşı şeritten U dönüşü önermez. Yalnız trip başlangıcından çıkan yol istekleri (ana rota ve başlangıç→istasyon bacakları) yönü taşır; istasyon bacakları ve erişim ölçümleri taşımaz. Alan yoksa Valhalla isteği önceki gövdeyle birebir aynıdır. Yön loglanmaz.
 
+## Şarj maliyeti tahmini (`charging-cost/1.0.0`, 2026-12-26)
+
+`status: planned` yanıtında isteğe bağlı `chargingCost` alanı bulunur (tam ve `view=mobile` yanıtlarda). Plan nesnesi değişmez. Durak başına ve plan toplamı TL aralığı, tarife tablosu sürümü ve kaynakları taşır; bilinmeyen fiyat sıfır sayılmaz. Ayrıntılar: [Şarj fiyat tablosu](CHARGING_TARIFFS.md).

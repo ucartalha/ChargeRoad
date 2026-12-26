@@ -21,6 +21,7 @@ Yeni yerel altyapı dilimi: [Valhalla/DEM kararı](adr/009-in-app-navigation-and
 6. [Katalog kararı](adr/001-vehicle-catalogue.md): Bu teslimin teknik kapsamı.
 7. [ADR şablonu](adr/000-template.md): Sonraki kararlar için şablon.
 
+- [Şarj fiyat tablosu ve rota şarj maliyeti](CHARGING_TARIFFS.md): Kaynaklı ve sürümlü işletmeci fiyatları, plan yanıtındaki `chargingCost` ve güncelleme adımları.
 - [Ortak rota/enerji sözleşmeleri](DOMAIN_CONTRACTS.md): Tüketim, voltaj/termal etkiler ve doğrulama kuralları.
 - [Sağlayıcı sınırları](PROVIDER_BOUNDARIES.md): Dış veri portları, kendi planlayıcımız ve veri toplama koordinasyonu.
 - [Pilot doğrulama analizi](PILOT_VALIDATION.md): Ioniq 5/6, tüketim referansları, p95/p99 ve istasyon erişimi önerisi.
