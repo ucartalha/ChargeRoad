@@ -15,6 +15,7 @@ export * from './contracts/road-access.js';
 export * from './contracts/stations.js';
 export * from './contracts/request.js';
 export * from './contracts/charging-stop.js';
+export * from './contracts/charging-cost.js';
 export * from './contracts/planning.js';
 export type { VehicleCatalogueEntry, VehicleCatalogueDetail, VehicleCataloguePage } from './vehicle-catalogue.js';
 export * from './contracts/evaluation.js';

@@ -3,6 +3,7 @@ import { idSchema } from './common.js';
 import { roadSegmentObject, checkRoadSegmentTiming, roadRouteObject, checkRoadRoute } from './road-weather.js';
 import { energySegmentObject, checkEnergySegment, routePlanObject, checkRoutePlan } from './planning.js';
 import { planningResponseMetadataSchema, type PlanningApiResponse } from './planning-http.js';
+import { chargingCostEstimateSchema } from './charging-cost.js';
 
 /**
  * Mobile plan view (planning-mobile-view/1.0.0, 2026-11-19): GET /v1/planning-jobs/:id/result?view=mobile.
@@ -27,7 +28,7 @@ export const mobileRoutePlanSchema = routePlanObject.extend({
 
 export const planningMobileResponseSchema = z.discriminatedUnion('status', [
   z.object({ schemaVersion: z.literal('1.0.0'), view: z.literal('mobile'), requestId: z.string().uuid(), status: z.literal('planned'),
-    plan: mobileRoutePlanSchema, metadata: planningResponseMetadataSchema }).strict(),
+    plan: mobileRoutePlanSchema, metadata: planningResponseMetadataSchema, chargingCost: chargingCostEstimateSchema.optional() }).strict(),
   z.object({ schemaVersion: z.literal('1.0.0'), view: z.literal('mobile'), requestId: z.string().uuid(),
     status: z.enum(['infeasible', 'insufficient_data', 'provider_error', 'computation_limit']),
     reasons: z.array(z.object({ code: idSchema, explanation: z.string().min(1).max(1000) }).strict()).min(1).max(100),

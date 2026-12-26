@@ -9,6 +9,7 @@ import {CHARGING_ALGORITHM_VERSION} from '../../charging/charging-engine';
 import {PlanningExecution} from './planning-execution';
 import {PLANNING_HTTP_POLICY,toInternalRequest,planningPreparation} from './planning-http-policy';
 import {withPlanningMetrics,measureAsync,measureSync} from '../../observability/planning-metrics';
+import {defaultTariffTable,estimateChargingCost} from '../../tariffs/charging-cost';
 @Injectable()
 export class PlanningHttpService {
   private readonly logger=new Logger(PlanningHttpService.name);
@@ -56,7 +57,13 @@ export class PlanningHttpService {
       NO_FEASIBLE_PLAN_IN_BOUNDED_SEARCH:'Değerlendirilen seçeneklerde koşullarınıza uygun plan bulunamadı.'};
     const fallback=outcome.result.status==='provider_error'?'Veri sağlayıcısına erişilemedi; kısa süre sonra tekrar deneyin.':
       outcome.result.status==='computation_limit'?'Hesaplama sınırı içinde doğrulanmış bir plan bulunamadı.':'Planlama için gerekli veriler veya koşullar yeterli değil.';
-    const result=outcome.result.status==='planned'?{status:'planned' as const,plan:outcome.result.plan}:{status:outcome.result.status,
+    // charging-cost/1.0.0: a cost estimate beside the already validated plan. It reads the plan and never changes it; a
+    // missing tariff table or any estimate failure only omits the estimate.
+    let chargingCost:ReturnType<typeof estimateChargingCost>|undefined;
+    if(outcome.result.status==='planned'&&outcome.validationInput){const table=defaultTariffTable();
+      if(table)try{chargingCost=estimateChargingCost(outcome.result.plan,outcome.validationInput.stations,table);}
+      catch{this.logger.warn(JSON.stringify({event:'charging_cost_skipped',requestId:request.requestId}));}}
+    const result=outcome.result.status==='planned'?{status:'planned' as const,plan:outcome.result.plan,...(chargingCost?{chargingCost}:{})}:{status:outcome.result.status,
       reasons:outcome.result.reasons.map(r=>({code:r.code,explanation:explanations[r.code]??fallback}))};
     const parsed=planningApiResponseSchema.safeParse({schemaVersion:'1.0.0',requestId:request.requestId,...result,metadata:{apiVersion:'planning-http/1.0.0',
       policyId:PLANNING_HTTP_POLICY.id,policyVersion:PLANNING_HTTP_POLICY.version,access:'stateless_guest',historyStored:false,
