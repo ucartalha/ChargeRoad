@@ -4,7 +4,7 @@
 **Öncelik:** P1  
 **Risk:** Orta–yüksek  
 **Bağımlılıklar:** 01, 11  
-**Durum:** TODO
+**Durum:** UYGULANDI (branch `perf/sunucu-yuk-darbogazi`, 2026-12-26) — kanıt: `docs/performance/uzun-rota-yuk-2026-12-26.md`
 
 ## Amaç
 
