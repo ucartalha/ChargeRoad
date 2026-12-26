@@ -11,7 +11,9 @@ async function bootstrap() {
   configureHttpApi(app,proxies);
   app.enableShutdownHooks();
   await app.listen(Number(process.env.API_PORT) || 3000, '0.0.0.0');
-  app.get(PlanningJobsWorker).start();
+  // CR-PERF-013: set PLANNING_EMBEDDED_WORKER=false when planning-worker(s) run as separate processes. Default keeps
+  // the former single-process deployment unchanged.
+  if(process.env.PLANNING_EMBEDDED_WORKER!=='false')app.get(PlanningJobsWorker).start();
 }
 
 void bootstrap();

@@ -76,7 +76,8 @@ export function longRouteWorld(o:LongRouteOptions=LONG_ROUTE_DEFAULTS){
     const station:ChargingStation=structuredClone(charging.station);station.id=id;station.name='Synthetic '+id;station.location=locations[id];
     const template=station.evses[0];
     station.evses=Array.from({length:o.evsesPerStation},(_,e)=>{const k=kinds[(i+e*3)%kinds.length],ev=structuredClone(template);ev.id='evse-'+e;
-      ev.connectors[0].id='c'+e;ev.connectors[0].maxPowerKw=k.kw;ev.connectors[0].maxCurrentA=k.a;ev.connectors[0].outputVoltageRangeV={min:150,max:920};return ev;});
+      const dc=ev.connectors[0] as Extract<typeof ev.connectors[number],{powerType:'dc'}>;
+      dc.id='c'+e;dc.maxPowerKw=k.kw;dc.maxCurrentA=k.a;dc.outputVoltageRangeV={min:150,max:920};return ev;});
     const seg=Math.min(base.segments.length-1,Math.floor(positions[id]));
     return {station,lifecycle:'operating' as const,connectorClaims:[],warnings:[],routeMatches:[{routeId:'origin-destination',segmentId:'origin-destination-'+seg,distanceMeters:120,
       segmentProgress:Math.min(1,Math.max(0,positions[id]-seg))}]};});
