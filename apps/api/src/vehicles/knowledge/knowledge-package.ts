@@ -79,7 +79,6 @@ export function canonicalJson(value:unknown):string {
 export function canonicalJsonSha256(value:unknown):string {
   const hash=createHash('sha256');let buffer='';
   const out=(text:string)=>{buffer+=text;if(buffer.length>=65536){hash.update(buffer);buffer='';}};
-  const scalar=(item:unknown)=>JSON.stringify(item) as string|undefined;
   const write=(item:unknown):void=>{
     if (Array.isArray(item)) {
       out('[');
@@ -87,7 +86,7 @@ export function canonicalJsonSha256(value:unknown):string {
         if (i) out(',');
         if (!(i in item)) continue;
         const child=item[i];
-        if (child!==null&&typeof child==='object') write(child); else out(scalar(child)??'');
+        if (child!==null&&typeof child==='object') write(child); else out(canonicalScalar(child)??'');
       }
       out(']');return;
     }
@@ -95,15 +94,31 @@ export function canonicalJsonSha256(value:unknown):string {
       const keys=Object.keys(item).sort();out('{');
       for (let i=0;i<keys.length;i++) {
         if (i) out(',');
-        out(JSON.stringify(keys[i])+':');
+        out(canonicalKeyPrefix(keys[i]));
         const child=(item as Record<string,unknown>)[keys[i]];
-        if (child!==null&&typeof child==='object') write(child); else out(String(scalar(child)));
+        if (child!==null&&typeof child==='object') write(child); else out(String(canonicalScalar(child)));
       }
       out('}');return;
     }
-    const text=scalar(item);
+    const text=canonicalScalar(item);
     if (text===undefined) throw new TypeError('Value has no canonical JSON representation');
     out(text);
   };
   write(value);hash.update(buffer);return hash.digest('hex');
+}
+/** JSON.stringify for a non-object value. Finite numbers: String() and JSON.stringify both use Number::toString, so the
+ *  text is identical (-0 -> "0", 1e21 -> "1e+21"); non-finite -> "null". Strings and every other type keep JSON.stringify. */
+function canonicalScalar(item:unknown):string|undefined {
+  switch (typeof item) {
+    case 'number': return Number.isFinite(item)?String(item):'null';
+    case 'boolean': return item?'true':'false';
+    default: return JSON.stringify(item) as string|undefined;
+  }
+}
+/** '"key":' per property name (JSON.stringify(key)+':'), memoised; bounded so arbitrary input cannot grow it without limit. */
+const KEY_PREFIXES=new Map<string,string>();
+function canonicalKeyPrefix(key:string){
+  let prefix=KEY_PREFIXES.get(key);
+  if (prefix===undefined) {prefix=JSON.stringify(key)+':';if (KEY_PREFIXES.size<16384) KEY_PREFIXES.set(key,prefix);}
+  return prefix;
 }

@@ -6,6 +6,18 @@ import type {PlanningWeather} from './planning-weather-policy';
 import {gridCellCenter,WEATHER_GRID_POLICY} from './weather-grid';
 import {weatherSampleDistanceLimit} from '@chargeroad/shared';
 
+const METERS_PER_RADIAN=6371000,RADIANS_PER_DEGREE=Math.PI/180;
+/** First anchor with the smallest meters() distance (strict '<': first of equal distances wins), as the former full scan.
+ *  Exact pruning: a great-circle distance is never shorter than the meridian arc between the two latitudes, so an anchor
+ *  whose latitude gap alone exceeds the best distance (with a rounding margin) cannot win and meters() is skipped for it. */
+export function nearestAnchor(location:Coordinate,anchors:Coordinate[]){
+  let nearest=anchors[0],nearestMeters=meters(location,nearest);
+  for(let i=1;i<anchors.length;i++){const p=anchors[i];
+    if(METERS_PER_RADIAN*Math.abs(p.latitude-location.latitude)*RADIANS_PER_DEGREE*(1-1e-9)-1e-3>nearestMeters)continue;
+    const d=meters(location,p);if(d<nearestMeters){nearest=p;nearestMeters=d;}}
+  return {nearest,nearestMeters};
+}
+
 // Stops apply immediately BEFORE the named segment. Null means unknown waiting time.
 export function sampleRouteWeather(input:RouteWeatherRequest,planning?:PlanningWeather,travelledMeters=0){
   const segments=input.route.segments;
@@ -40,8 +52,7 @@ export function sampleRouteWeather(input:RouteWeatherRequest,planning?:PlanningW
   const grid=planning?.gridDegrees,byId=grid===undefined?null:new Map(segments.map(s=>[s.id,s]));
   for(const query of queries){
     // Nearest anchor; each distance is computed once (same strict '<', first of equal distances wins: same choice as before).
-    let nearest=unique[0],nearestMeters=meters(query.location,nearest);
-    for(let i=1;i<unique.length;i++){const d=meters(query.location,unique[i]);if(d<nearestMeters){nearest=unique[i];nearestMeters=d;}}
+    const {nearest,nearestMeters}=nearestAnchor(query.location,unique);
     query.sampleLocation=nearest;
     // An off-corridor alternative cannot inherit a distant base-road forecast. Fall back
     // to this exact midpoint; provider acquisition limits still bound these exceptions.
